@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="AI-powered vehicle damage analyzer."
+    >
+
+    <title>Vehicle AI | Damage Analyzer</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+</head>
+
+
+<body>
+
+
+    <!-- ==========================
+         Navigation
+         ========================== -->
+
+    <header class="navbar">
+
+        <div class="nav-brand">
+
+            <span class="brand-icon">
+                V
+            </span>
+
+            <span class="brand-text">
+                VEHICLE<span>AI</span>
+            </span>
+
+        </div>
+
+
+        <nav class="nav-links">
+
+            <a href="/">
+                Home
+            </a>
+
+            <a href="/#how-it-works">
+                How It Works
+            </a>
+
+            <a href="/#damage-levels">
+                Damage Levels
+            </a>
+
+            <a href="/#technology">
+                Technology
+            </a>
+
+        </nav>
+
+
+        <a
+            href="/analyzer.html"
+            class="nav-button"
+        >
+            Analyzer
+        </a>
+
+    </header>
+
+
+
+    <!-- ==========================
+         Analyzer Hero
+         ========================== -->
+
+    <main>
+
+        <section class="analyzer-page-hero">
+
+            <div>
+
+                <p class="section-label">
+                    VEHICLE INSPECTION
+                </p>
+
+                <h1>
+                    AI Vehicle
+                    <span>Damage Analyzer</span>
+                </h1>
+
+                <p>
+                    Upload a clear image of your vehicle and
+                    receive a preliminary AI-based classification
+                    of the visible damage.
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ==========================
+             Best Results Guidance
+             ========================== -->
+
+        <section class="analyzer-guidance">
+
+            <div class="guidance-icon">
+                ✓
+            </div>
+
+            <div class="guidance-content">
+
+                <h2>
+                    Get the Best Results
+                </h2>
+
+                <p>
+                    Upload a clear image showing the damaged
+                    area of the vehicle. Good lighting and a
+                    visible damage area can help the AI provide
+                    a more useful preliminary classification.
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ==========================
+             Analyzer
+             ========================== -->
+
+        <section class="analyzer-section">
+
+            <div class="analyzer-card">
+
+
+                <!-- ==========================
+                     Upload
+                     ========================== -->
+
+                <div class="upload-section">
+
+                    <div class="upload-icon">
+                        ↑
+                    </div>
+
+
+                    <h3>
+                        Upload Vehicle Image
+                    </h3>
+
+
+                    <p>
+                        Select a clear image showing the
+                        damaged area of your vehicle.
+                    </p>
+
+
+                    <label
+                        for="imageInput"
+                        class="upload-button"
+                    >
+                        Choose Image
+                    </label>
+
+
+                    <input
+                        type="file"
+                        id="imageInput"
+                        accept="image/jpeg,image/jpg,image/png,image/webp"
+                    >
+
+
+                    <small>
+                        JPG • JPEG • PNG • WEBP
+                        • Maximum 10 MB
+                    </small>
+
+                </div>
+
+
+
+                <!-- ==========================
+                     Image Preview
+                     ========================== -->
+
+                <div class="preview-container">
+
+                    <img
+                        id="preview"
+                        src=""
+                        alt="Vehicle image preview"
+                    >
+
+                </div>
+
+
+
+                <!-- ==========================
+                     Predict Button
+                     ========================== -->
+
+                <button
+                    id="predictButton"
+                    type="button"
+                >
+
+                    Analyze Damage
+
+                    <span>
+                        →
+                    </span>
+
+                </button>
+
+
+
+                <!-- ==========================
+                     Prediction Result
+                     ========================== -->
+
+                <div class="result-box">
+
+                    <p class="result-label">
+                        AI DAMAGE ASSESSMENT
+                    </p>
+
+
+                    <h2 id="result">
+                        Prediction will appear here
+                    </h2>
+
+
+                    <div id="confidence">
+                    </div>
+
+
+                    <div id="confidenceMessage">
+                    </div>
+
+                </div>
+
+
+
+                <!-- ==========================
+                     Probability Distribution
+                     ========================== -->
+
+                <div class="probability-box">
+
+                    <div class="result-section-title">
+
+                        <h3>
+                            Confidence Distribution
+                        </h3>
+
+                        <p>
+                            Probability assigned to each
+                            damage category.
+                        </p>
+
+                    </div>
+
+
+
+                    <!-- Minor -->
+
+                    <div class="probability-item">
+
+                        <div class="probability-label">
+
+                            <span>
+
+                                <span
+                                    class="damage-dot minor-dot"
+                                ></span>
+
+                                Minor Damage
+
+                            </span>
+
+
+                            <span id="minorProbability">
+                                0%
+                            </span>
+
+                        </div>
+
+
+                        <div class="progress-container">
+
+                            <div
+                                id="minorBar"
+                                class="progress-bar minor-bar"
+                            >
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- Moderate -->
+
+                    <div class="probability-item">
+
+                        <div class="probability-label">
+
+                            <span>
+
+                                <span
+                                    class="damage-dot moderate-dot"
+                                ></span>
+
+                                Moderate Damage
+
+                            </span>
+
+
+                            <span id="moderateProbability">
+                                0%
+                            </span>
+
+                        </div>
+
+
+                        <div class="progress-container">
+
+                            <div
+                                id="moderateBar"
+                                class="progress-bar moderate-bar"
+                            >
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- Severe -->
+
+                    <div class="probability-item">
+
+                        <div class="probability-label">
+
+                            <span>
+
+                                <span
+                                    class="damage-dot severe-dot"
+                                ></span>
+
+                                Severe Damage
+
+                            </span>
+
+
+                            <span id="severeProbability">
+                                0%
+                            </span>
+
+                        </div>
+
+
+                        <div class="progress-container">
+
+                            <div
+                                id="severeBar"
+                                class="progress-bar severe-bar"
+                            >
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ==========================
+                     Prediction History
+                     ========================== -->
+
+                <section class="history-section">
+
+                    <div class="result-section-title">
+
+                        <h3>
+                            Recent Analysis
+                        </h3>
+
+                        <p>
+                            Predictions generated during
+                            this session.
+                        </p>
+
+                    </div>
+
+
+                    <div id="historyList">
+
+                        <p class="no-history">
+                            No predictions yet.
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+
+                <!-- ==========================
+                     Notice
+                     ========================== -->
+
+                <div class="notice-section">
+
+                    <div class="notice-icon">
+                        !
+                    </div>
+
+
+                    <div>
+
+                        <h3>
+                            Important Notice
+                        </h3>
+
+                        <p>
+                            This AI-generated result is intended
+                            for preliminary assessment only.
+                            It does not replace inspection by a
+                            qualified automotive professional,
+                            mechanic, surveyor, or insurance assessor.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- ==========================
+         Footer
+         ========================== -->
+
+    <footer class="footer">
+
+        <div class="footer-brand">
+
+            <span class="brand-icon">
+                V
+            </span>
+
+            <strong>
+                VEHICLE<span>AI</span>
+            </strong>
+
+        </div>
+
+
+        <p>
+            AI-powered preliminary vehicle damage classification.
+        </p>
+
+
+        <p class="footer-tech">
+            Deep Learning • CNN • MobileNetV2
+        </p>
+
+    </footer>
+
+
+
+    <!-- ==========================
+         JavaScript
+         ========================== -->
+
+    <script src="script.js"></script>
+
+
+</body>
+
+</html>
